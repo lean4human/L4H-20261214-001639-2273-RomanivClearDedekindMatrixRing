@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e5f3879a57cb427a7d9fd3aa69c86fb9d35730d2921afd986da7b8dec48fe477",
-      "source": {
-        "revision": "cf6af54e3b0f1f4d1108ec69fb1e00ad6d9ecc5c",
-        "path": "README.md",
-        "sha256": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf",
-        "authors": [
-          "Oleh Romaniv"
-        ],
-        "locator": "Printed p. 13, §6(2), Dedekind domains with non-trivial class group.",
-        "prior_credit": "Oleh Romaniv posed the existence question. Trureturing supplies a Lean refutation. Its finite-character theorem forces a clear two-by-two matrix ring over a Dedekind domain to be 2-good for every ideal class group."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a Dedekind domain $R$ with nontrivial ideal class group $\\operatorname{Cl}(R)$ such that the full matrix ring $M_2(R)$ is clear and fails to be 2-good?\n\nRomaniv mentions $\\mathbb{Z}[\\sqrt{-5}]$ as an example of a Dedekind domain with nontrivial ideal class group.",
@@ -35,7 +23,43 @@
           "title": "具非平凡理想类群的 Dedekind 整环上的清晰且非 2-good 二阶矩阵环",
           "value": "此题考察理想类群非平凡时，是否可能每个矩阵都清晰，却有矩阵无法写成两个单位之和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A trivial ideal class group fails the witness restriction. Both universal properties include zero and singular matrices, and zero or a unit can be the unit-regular summand.",
+        "correspondence": {
+          "conclusion": "The proposition is the existence of a domain meeting the ideal class group condition, ring-wide clearness and failure of ring-wide two-goodness.",
+          "correspondence": "The frozen excerpts track the existential binder, the class group restriction, the universal clear decomposition, the unit-regular witness, the inner two-unit decomposition and the negation of its universal assertion. The current Chinese statement gives the same existential scope and the same two ring properties.",
+          "definitions": "The introduction defines unit regularity by an inner unit witness, clearness by a unit plus a unit-regular element, and two-goodness by a sum of two units.",
+          "hypotheses": "The witness is a Dedekind domain with nontrivial ideal class group. Both matrix ring properties concern the full matrix ring of order two over that same domain.",
+          "reviewer": "site-review-hCkW3MDwt15TtXyYpPuRW1hcU3F-7NHxcxKuSbedbnc",
+          "scope": "The claim corresponds to the second question of Section Six. The two Bézout branches and the questions on strongly clear matrices and clear ideal sums are independently posed.",
+          "source_statement": "Oleh Romaniv asks in Section Six, item Two, on printed page thirteen, whether a Dedekind domain with nontrivial ideal class group can have a clear full two by two matrix ring that fails to be two-good."
+        },
+        "dependencies": "The target imports Mathlib. The candidate cites the pinned result whose claim expands to the frozen matrix and decomposition conditions.",
+        "domains": "The ring lies in the ordinary Lean carrier universe. The two row indices and two column indices range over the same two-element type, and every matrix uses the chosen ring.",
+        "evidence": {
+          "audit_sha256": "0f6b40ef22156584e651f0659e49a6071520d3e6c0696769f909d530bfba3ddb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d11c10ce1a3e003995836ad1d996185ecd22b2ae06658b559491abc9ad68d80"
+        },
+        "nonvacuity": "Romaniv gives the ring of integers obtained by adjoining the square root of negative five as an example for the class group restriction. A witness must also satisfy both matrix ring conditions.",
+        "preparer": "site-publication-cf6af54e3b0f1f4d1108ec69fb1e00ad6d9ecc5c",
+        "reviewer": "site-review-hCkW3MDwt15TtXyYpPuRW1hcU3F-7NHxcxKuSbedbnc",
+        "source_sha256": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf",
+        "target_digest": "e5f3879a57cb427a7d9fd3aa69c86fb9d35730d2921afd986da7b8dec48fe477"
+      },
+      "source": {
+        "authors": [
+          "Oleh Romaniv"
+        ],
+        "locator": "Printed p. 13, §6(2), Dedekind domains with non-trivial class group.",
+        "path": "README.md",
+        "prior_credit": "Oleh Romaniv posed the existence question. Trureturing supplies a Lean refutation. Its finite-character theorem forces a clear two-by-two matrix ring over a Dedekind domain to be 2-good for every ideal class group.",
+        "revision": "cf6af54e3b0f1f4d1108ec69fb1e00ad6d9ecc5c",
+        "sha256": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf"
+      },
+      "state": "ready",
+      "target_digest": "e5f3879a57cb427a7d9fd3aa69c86fb9d35730d2921afd986da7b8dec48fe477"
     }
   }
 }

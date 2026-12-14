@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a Dedekind domain $R$",
+      "id": "dedekind-domain",
+      "lean_fragment": "∃ (R : Type) (ring : CommRing R) (dedekind : @IsDedekindDomain R ring),\n    letI : CommRing R := ring\n    letI : IsDedekindDomain R := dedekind",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with nontrivial ideal class group $\\operatorname{Cl}(R)$",
+      "id": "nontrivial-class-group",
+      "lean_fragment": "Nontrivial (ClassGroup R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ring $S$ is clear if every $A\\in S$ has a decomposition $A=U+H$ with $U\\in S^\\times$ and $H$ unit-regular.",
+      "id": "full-clear-matrix-ring",
+      "lean_fragment": "∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ U H : Matrix (Fin 2) (Fin 2) R,\n          A = U + H ∧ IsUnit U ∧\n            (∃ V : Matrix (Fin 2) (Fin 2) R, IsUnit V ∧ H = H * V * H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $H\\in S$ is unit-regular if there is a $V\\in S^\\times$ with $H=HVH$.",
+      "id": "unit-regular-summand",
+      "lean_fragment": "∃ V : Matrix (Fin 2) (Fin 2) R, IsUnit V ∧ H = H * V * H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ring $S$ is 2-good if every $A\\in S$ has a decomposition $A=X+Y$ with $X,Y\\in S^\\times$.",
+      "id": "two-good-ring",
+      "lean_fragment": "∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ X Y : Matrix (Fin 2) (Fin 2) R, A = X + Y ∧ IsUnit X ∧ IsUnit Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Failure of 2-goodness means that some matrix in $S$ has no such two-unit decomposition.",
+      "id": "failure-of-two-goodness",
+      "lean_fragment": "¬ (∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ X Y : Matrix (Fin 2) (Fin 2) R, A = X + Y ∧ IsUnit X ∧ IsUnit Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在一个 Dedekind 整环 $R$，其理想类群 $\\operatorname{Cl}(R)$ 非平凡，且整个矩阵环 $M_2(R)$ 是清晰环但不是 2-good 环？",
+      "id": "bilingual-existence-claim",
+      "lean_fragment": "∃ (R : Type) (ring : CommRing R) (dedekind : @IsDedekindDomain R ring),\n    letI : CommRing R := ring\n    letI : IsDedekindDomain R := dedekind\n    Nontrivial (ClassGroup R) ∧\n      (∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ U H : Matrix (Fin 2) (Fin 2) R,\n          A = U + H ∧ IsUnit U ∧\n            (∃ V : Matrix (Fin 2) (Fin 2) R, IsUnit V ∧ H = H * V * H)) ∧\n      ¬ (∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ X Y : Matrix (Fin 2) (Fin 2) R, A = X + Y ∧ IsUnit X ∧ IsUnit Y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf6af54e3b0f1f4d1108ec69fb1e00ad6d9ecc5c",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the existence of a Dedekind domain with a nontrivial ideal class group whose full two by two matrix ring is clear and fails to have the two-unit decomposition property. The prior formal result shows that clearness implies this decomposition property over every Dedekind domain.",
+      "credit": "Oleh Romaniv posed the second question in the final section of his preprint. Trureturing supplied the later formal refutation. The introduction credits Zabavsky, Domsha and Romaniv for clear rings and Vámos for the two-unit-sum terminology.",
+      "motivation": "The question asks whether a nontrivial ideal class group can allow every matrix in a full two by two matrix ring to be clear while some matrix cannot be expressed as a sum of two units.",
+      "statement": "Does there exist a Dedekind domain $R$ with nontrivial ideal class group $\\operatorname{Cl}(R)$ such that the full matrix ring $M_2(R)$ is clear and fails to be 2-good?\n\nRomaniv mentions $\\mathbb{Z}[\\sqrt{-5}]$ as an example of a Dedekind domain with nontrivial ideal class group.",
+      "title": "Clear two-by-two matrix rings without 2-goodness over Dedekind domains with nontrivial ideal class group"
+    },
+    "zh": {
+      "contribution": "冻结命题表达具有所列理想类群条件和矩阵环性质的 Dedekind 整环的存在性。已有形式化解答从 Dedekind 整环上二阶全矩阵环的清晰性推出每个矩阵都可以写成两个单位之和。",
+      "credit": "Oleh Romaniv 在预印本第六节第二问提出该问题。Trureturing 给出后续形式化否证。引言将清晰环的概念归于 Zabavsky、Domsha 和 Romaniv，将两个单位之和的术语归于 Vámos。",
+      "motivation": "此题问理想类群非平凡时，二阶全矩阵环能否同时满足每个矩阵都是清晰元，以及其中至少一个矩阵不能写成两个单位之和。",
+      "statement": "是否存在一个 Dedekind 整环 $R$，其理想类群 $\\operatorname{Cl}(R)$ 非平凡，且整个矩阵环 $M_2(R)$ 是清晰环但不是 2-good 环？\n\nRomaniv 举 $\\mathbb{Z}[\\sqrt{-5}]$ 为理想类群非平凡的 Dedekind 整环的例子。",
+      "title": "具非平凡理想类群的 Dedekind 整环上的清晰且非 2-good 二阶矩阵环"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-001639-2273-RomanivClearDedekindMatrixRing",
+  "review_scope": {
+    "boundary_cases": "A trivial ideal class group fails the witness restriction. Both universal properties include zero and singular matrices, and zero or a unit can be the unit-regular summand.",
+    "correspondence": {
+      "conclusion": "The proposition is the existence of a domain meeting the ideal class group condition, ring-wide clearness and failure of ring-wide two-goodness.",
+      "correspondence": "The frozen excerpts track the existential binder, the class group restriction, the universal clear decomposition, the unit-regular witness, the inner two-unit decomposition and the negation of its universal assertion. The current Chinese statement gives the same existential scope and the same two ring properties.",
+      "definitions": "The introduction defines unit regularity by an inner unit witness, clearness by a unit plus a unit-regular element, and two-goodness by a sum of two units.",
+      "hypotheses": "The witness is a Dedekind domain with nontrivial ideal class group. Both matrix ring properties concern the full matrix ring of order two over that same domain.",
+      "reviewer": "site-review-hCkW3MDwt15TtXyYpPuRW1hcU3F-7NHxcxKuSbedbnc",
+      "scope": "The claim corresponds to the second question of Section Six. The two Bézout branches and the questions on strongly clear matrices and clear ideal sums are independently posed.",
+      "source_statement": "Oleh Romaniv asks in Section Six, item Two, on printed page thirteen, whether a Dedekind domain with nontrivial ideal class group can have a clear full two by two matrix ring that fails to be two-good."
+    },
+    "dependencies": "The target imports Mathlib. The candidate cites the pinned result whose claim expands to the frozen matrix and decomposition conditions.",
+    "domains": "The ring lies in the ordinary Lean carrier universe. The two row indices and two column indices range over the same two-element type, and every matrix uses the chosen ring.",
+    "nonvacuity": "Romaniv gives the ring of integers obtained by adjoining the square root of negative five as an example for the class group restriction. A witness must also satisfy both matrix ring conditions.",
+    "preparer": "site-publication-cf6af54e3b0f1f4d1108ec69fb1e00ad6d9ecc5c",
+    "reviewer": "site-review-hCkW3MDwt15TtXyYpPuRW1hcU3F-7NHxcxKuSbedbnc",
+    "source_sha256": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf",
+    "target_digest": "e5f3879a57cb427a7d9fd3aa69c86fb9d35730d2921afd986da7b8dec48fe477"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleh Romaniv"
+    ],
+    "locator": "Printed p. 13, §6(2), Dedekind domains with non-trivial class group.",
+    "path": "README.md",
+    "prior_credit": "Oleh Romaniv posed the existence question. Trureturing supplies a Lean refutation. Its finite-character theorem forces a clear two-by-two matrix ring over a Dedekind domain to be 2-good for every ideal class group.",
+    "revision": "cf6af54e3b0f1f4d1108ec69fb1e00ad6d9ecc5c",
+    "sha256": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf"
+  },
+  "source_digest": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf",
+  "sources": {
+    "README.md": {
+      "sha256": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (R : Type) (ring : CommRing R) (dedekind : @IsDedekindDomain R ring),\n    letI : CommRing R := ring\n    letI : IsDedekindDomain R := dedekind\n    Nontrivial (ClassGroup R) ∧\n      (∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ U H : Matrix (Fin 2) (Fin 2) R,\n          A = U + H ∧ IsUnit U ∧\n            (∃ V : Matrix (Fin 2) (Fin 2) R, IsUnit V ∧ H = H * V * H)) ∧\n      ¬ (∀ A : Matrix (Fin 2) (Fin 2) R,\n        ∃ X Y : Matrix (Fin 2) (Fin 2) R, A = X + Y ∧ IsUnit X ∧ IsUnit Y)\n",
+    "state": "preparing",
+    "target_digest": "e5f3879a57cb427a7d9fd3aa69c86fb9d35730d2921afd986da7b8dec48fe477"
+  },
+  "target_id": "proposition"
+}
