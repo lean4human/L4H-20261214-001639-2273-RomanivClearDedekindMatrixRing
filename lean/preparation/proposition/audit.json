@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ordinary Lean carrier universe matches the upstream claim. The class group condition excludes fields as witnesses.",
+      "clause": "dedekind-domain",
+      "conclusion": "A witness must satisfy the subsequent class group and both matrix ring conditions jointly.",
+      "definitions": "Mathlib supplies the commutative ring and the Dedekind domain structures on the same carrier.",
+      "dependencies": "The frozen target uses Mathlib for the ring, domain and class group instances on the chosen carrier.",
+      "hypotheses": "The Dedekind instance is formed using the very commutative ring structure selected by the binder.",
+      "nonvacuity": "Romaniv gives an imaginary quadratic integer ring to illustrate the base hypotheses. Both matrix conditions still need checking.",
+      "quantifiers": "A single existential scope chooses a carrier, a commutative ring structure and a Dedekind instance.",
+      "scope_and_credit": "Oleh Romaniv poses this existence question in Section Six, second item, on printed page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A field or principal ideal domain has trivial ideal class group and fails this witness condition.",
+      "clause": "nontrivial-class-group",
+      "conclusion": "The class group must have at least two distinct elements, equivalently a class different from the identity.",
+      "definitions": "The ideal class group is the quotient of invertible fractional ideals by principal fractional ideals.",
+      "dependencies": "Mathlib supplies ClassGroup and Nontrivial. The pinned claim requires the same conjunct on the same instances.",
+      "hypotheses": "The local Dedekind instance is in scope for the class group of the selected ring.",
+      "nonvacuity": "Romaniv names a Dedekind domain with nontrivial class group to illustrate the class group hypothesis.",
+      "quantifiers": "Nontriviality is a conjunct on the same existentially chosen domain as both matrix ring conditions.",
+      "scope_and_credit": "Romaniv supplies the restriction. The Trureturing implication applies across all Dedekind ideal class groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes zero, singular and invertible matrices. Zero is allowed as a unit-regular summand.",
+      "clause": "full-clear-matrix-ring",
+      "conclusion": "The universal condition gives ring-wide clearness by applying the clear-element test to every matrix.",
+      "definitions": "The full matrix ring uses two row and two column indices. A clear element is a sum of a unit and a unit-regular element.",
+      "dependencies": "The target unfolds the pinned definitions of clear ring, clear element and unit regularity using matrix addition and multiplication.",
+      "hypotheses": "All witness matrices have entries in the same ring. The first summand is an invertible matrix and the second is unit-regular.",
+      "nonvacuity": "The matrix ring contains its zero and identity matrices. The clear decomposition is required on these and every other input.",
+      "quantifiers": "Every two by two matrix admits witnesses for the first and second summands and for the unit regularity of the latter.",
+      "scope_and_credit": "Romaniv uses clearness in the sense of Zabavsky, Domsha and Romaniv. His second item concerns the full matrix ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero can use the identity witness. An invertible summand can use its own inverse as witness.",
+      "clause": "unit-regular-summand",
+      "conclusion": "The product of the summand, the unit witness and the summand again equals the original summand.",
+      "definitions": "Unit regularity means a unit lies between two copies of the summand in the ordered product giving the summand back.",
+      "dependencies": "The target follows the definition in Romaniv’s introduction and the pinned IsUnitRegular definition.",
+      "hypotheses": "The unit witness belongs to the same matrix ring and the ordered product takes place in that ring.",
+      "nonvacuity": "The matrix ring has a unit to quantify over, and the equation imposes a condition on the particular summand.",
+      "quantifiers": "For each chosen second summand the clearness witness provides an invertible matrix certifying that summand.",
+      "scope_and_credit": "Romaniv recalls unit regularity in the introduction and uses ordinary clearness in his question on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular matrices are within scope, and the units are allowed to be equal when their sum fits.",
+      "clause": "two-good-ring",
+      "conclusion": "The inner property asserts a decomposition into a pair of units for each square matrix of order two.",
+      "definitions": "The two-unit property is the additive decomposition into two separately invertible matrices.",
+      "dependencies": "The target unfolds the pinned IsTwoGoodRing and IsTwoGood definitions with the same addition and unit tests.",
+      "hypotheses": "Each summand has the same matrix type as the input. Both must be units in the full matrix ring.",
+      "nonvacuity": "The zero matrix is the sum of the identity and its additive inverse. The universal condition reaches every other input.",
+      "quantifiers": "Every input matrix is universal. The existential choice of two summands can depend on that input.",
+      "scope_and_credit": "The introduction credits Vámos for the two-good terminology. Romaniv asks whether the full matrix ring can lack it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One matrix can obstruct the universal property, while other matrices of the proposed ring may have two-unit decompositions.",
+      "clause": "failure-of-two-goodness",
+      "conclusion": "The target asks for coexistence of the two properties. The pinned candidate negates the whole existential claim.",
+      "definitions": "Classically the failure of that property means some matrix admits no decomposition as the sum of two units.",
+      "dependencies": "The pinned result obtains the universal positive decomposition from finite character and clearness, contradicting this conjunct.",
+      "hypotheses": "Failure is conjoined with ring-wide clearness and a nontrivial class group for the same existential witness.",
+      "nonvacuity": "Both properties apply to one nonempty matrix ring. Failure requires a genuine obstruction to the positive decomposition condition.",
+      "quantifiers": "The single negation applies to the universal two-unit decomposition property of the chosen matrix ring.",
+      "scope_and_credit": "Oleh Romaniv owns the existence question. Trureturing receives credit for its full formal refutation as a prior solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "量词涵盖零矩阵和奇异矩阵。理想类群平凡的整环不满足见证条件，非平凡类群也只满足其中一项条件。",
+      "clause": "bilingual-existence-claim",
+      "conclusion": "冻结命题询问是否同时满足三项条件，原文的存在问句和中文译文均对应这个命题。固定否证作用于整个存在式。",
+      "definitions": "中文题面的整个矩阵环指二阶全矩阵环。中文假设中的单位、单位正则元和清晰元与论文引言的定义一致。",
+      "dependencies": "中文假设的分解式逐个对应 Lean 中的矩阵加法、乘法和 IsUnit。类群及 Dedekind 整环实例由 Mathlib 提供。",
+      "hypotheses": "非平凡理想类群、全矩阵环清晰和不能把每个矩阵都写成两个可逆矩阵之和，这三个条件由同一个 Dedekind 整环承担。",
+      "nonvacuity": "译文保留由负五平方根生成的整数环作为基环及类群条件的例子。另两项环性质仍由存在命题共同要求。",
+      "quantifiers": "中文题面询问一个 Dedekind 整环的存在性。清晰性遍及全矩阵环，两个可逆矩阵之和的性质在环级被否定。",
+      "scope_and_credit": "Oleh Romaniv 在论文第六节第二问提出这一存在性问题。已登记的 Trureturing 形式化否证覆盖该问的完整范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d11c10ce1a3e003995836ad1d996185ecd22b2ae06658b559491abc9ad68d80",
+  "repository": "lean4human/L4H-20261214-001639-2273-RomanivClearDedekindMatrixRing",
+  "reviewer_operation": "site-review-hCkW3MDwt15TtXyYpPuRW1hcU3F-7NHxcxKuSbedbnc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full question on printed page thirteen and the definitions in the introduction supply the mathematical statement. These clauses cover the existential Dedekind domain, nontrivial ideal class group, full two by two matrix ring, unit plus unit-regular decomposition, and negation of the universal two-unit decomposition. Romaniv’s example illustrates the class group restriction. The two Bézout branches and the subsequent questions are independent of this existence question. The current Chinese title and statement match the English mathematical scope. The Chinese assumptions in the request preserve each definition.",
+  "source_digest": "da155c6b0de2cd7f61adbe5708643347586a52c4edc3db9e215bd3ee3b8708cf",
+  "target_id": "proposition"
+}
